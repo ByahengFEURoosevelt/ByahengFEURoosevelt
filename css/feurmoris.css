@@ -64,7 +64,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh;
+    height: 100%;
     background: #000;
     display: flex;
     justify-content: center;
@@ -354,7 +354,7 @@ body{
   background-image: url('../images/feuraboutbg.png');
   background-repeat: no-repeat;
   background-position: center;
-  background-size: fill; /* shows the whole image without cutting */
+  background-size: contain; /* shows the whole image without cutting */
   background-color:#252525; /* optional fill color around the image */
 
 }
@@ -713,7 +713,7 @@ body{
   justify-content: center;
   text-align: justify;
   border-radius: 0px 0px 50px 50px;
-  padding: 100px;       /* keeps text from touching edges */
+  padding: 10px;       /* keeps text from touching edges */
   box-sizing: border-box;
   font-size: 19px;
   font-family: var(--main-textfont-heads);
@@ -1248,6 +1248,87 @@ body{
   object-fit: cover;
 }
 
+/* ============================= */
+/* 📌 Responsive Styling */
+/* ============================= */
+
+/* Large Tablets - stack content columns more neatly */
+@media (max-width: 1200px) {
+  .professor {
+    height: auto;
+    padding: 40px 20px;
+  }
+
+  .professor-imagestripleft {
+    width: 250px;
+  }
+
+  .professorcontents {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-right: 0;
+    gap: 40px;
+    width: 100%;
+  }
+
+  .professorimg, 
+  .professorinfo-title {
+    width: 100%;
+    height: auto;
+    margin-right: 0;
+  }
+
+  .professorimg img {
+    height: auto;
+    max-height: 450px;
+  }
+
+  .professorinfo-title {
+    text-align: center;
+  }
+}
+
+/* Tablets and below */
+@media (max-width: 768px) {
+
+  .professor-imagestripleft {
+    display: none; /* hides strip on small screens to save space */
+  }
+
+  .professorinfo-title h3,
+  .professorinfo-title .p1,
+  .para p {
+    font-size: 16px;
+    line-height: 28px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .professor {
+    padding: 20px;
+  }
+
+  .professorimg img {
+    max-height: 350px;
+  }
+
+  .professorinfo-title {
+    padding: 10px;
+  }
+
+  .professorinfo-title h3 {
+    font-size: 18px;
+    padding-bottom: 40px;
+  }
+
+  .para p {
+    font-size: 14px;
+  }
+}
+
+
 .contact-section {
     position: relative;
     min-height: 100vh;
@@ -1319,10 +1400,55 @@ body{
 .follow-section strong {
     font-weight: bold;
 }
+/* ============================= */
+/* 📱 Responsive Contact Section */
+/* ============================= */
 
+/* Tablets (landscape + portrait) */
+@media (max-width: 992px) {
+    .contact-section {
+        padding: 60px 50px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .contact-content {
+        margin-left: 0;
+        max-width: 90%;
+    }
+
+    .contact-title {
+        font-size: 3.2rem;
+    }
+
+    .contact-info {
+        margin-bottom: 60px;
+    }
+}
+
+/* Mobile Large */
+@media (max-width: 768px) {
+    .contact-title {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+    }
+
+    .contact-info p,
+    .follow-section p {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .contact-info {
+        margin-bottom: 40px;
+        line-height: 1.8;
+
+    }
+
+  }
 @media (max-width: 768px) {
     .contact-section {
-        padding: 80px 100px 80px 500px;
+        padding:0;
     }
 
     .contact-title {
